@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>TODO App</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            padding: 20px; 
+            background-color: #f5f5f5;
+        }
+        h1 { 
+            text-align: center; 
+        }
+        #taskInput { 
+            width: 60%; 
+            padding: 8px; 
+            margin-right: 5px; 
+            font-size: 16px;
+        }
+        button { 
+            padding: 8px 12px; 
+            font-size: 16px; 
+            cursor: pointer;
+        }
+        ul { 
+            list-style: none; 
+            padding: 0; 
+            margin-top: 20px; 
+        }
+        li { 
+            background-color: #fff; 
+            padding: 10px; 
+            margin-bottom: 5px; 
+            display: flex; 
+            align-items: center; 
+            border-radius: 5px; 
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .taskText { 
+            flex: 1; 
+            margin-left: 10px; 
+            cursor: pointer;
+        }
+        .deleteButton { 
+            background-color: #ff4d4d; 
+            color: #fff; 
+            border: none; 
+            border-radius: 3px;
+        }
+        .editInput { 
+            flex: 1; 
+            padding: 6px; 
+            font-size: 16px;
+        }
+        .tab { 
+            cursor: pointer; 
+            margin-right: 10px; 
+            font-weight: bold;
+        }
+        .tab.active { 
+            text-decoration: underline; 
+            color: #007bff;
+        }
+        #controls { 
+            margin-top: 10px; 
+            margin-bottom: 10px; 
+        }
+    </style>
+</head>
+<body>
+
+    <h1>TODO Приложение</h1>
+
+    <div id="controls">
+        <input type="text" id="taskInput" placeholder="Введите задачу">
+        <button id="addButton">Добавить</button>
+        <button id="deleteCompletedButton">Удалить выполненные</button>
+        <br><br>
+        <input type="checkbox" id="selectAllCheckbox"> Отметить все
+    </div>
+
+<div id="tabs" style="margin-top: 10px; margin-bottom: 10px;">
+    <button class="tab active" data-filter="all">
+        Все (<span id="countAll">0</span>)
+    </button>
+
+    <button class="tab" data-filter="active">
+        Активные (<span id="countActive">0</span>)
+    </button>
+
+    <button class="tab" data-filter="completed">
+        Завершенные (<span id="countCompleted">0</span>)
+    </button>
+</div>
+
+    <ul id="taskList"></ul>
+
+    <script src="script.js"></script>
+</body>
+</html>
